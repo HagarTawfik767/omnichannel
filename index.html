@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Andalusia Omnichannel Hierarchy</title>
+  <style>
+    :root{
+      --bg: #f6f9fc;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0ea5a4;
+      --accent-2: #6366f1;
+      --shadow: 0 8px 20px rgba(16,24,40,0.08);
+      --gap: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#0f172a}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+    h1{font-size:20px;margin:0 0 12px}
+    .subtitle{color:var(--muted);font-size:13px;margin-bottom:18px}
+
+    /* Diagram canvas */
+    .canvas{background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+    .layer{display:flex;gap:var(--gap);align-items:center;margin:18px 0}
+    .layer .title{min-width:260px;padding:14px;border-radius:10px;background:linear-gradient(90deg,rgba(99,102,241,0.06), rgba(14,165,164,0.04));font-weight:600}
+
+    .cards{display:flex;gap:var(--gap);flex-wrap:wrap}
+    .card{background:var(--card);padding:12px;border-radius:10px;min-width:220px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.04)}
+    .card.small{min-width:150px}
+    .card h4{margin:0 0 8px;font-size:14px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Connectors (SVG overlay) */
+    .svg-wrap{position:relative;height:260px;margin-top:6px}
+    svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .layer{flex-direction:column;align-items:stretch}
+      .layer .title{min-width:unset}
+      .cards{justify-content:flex-start}
+      .svg-wrap{height:480px}
+    }
+
+    /* legend */
+    .legend{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+    .legend .item{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+    .dot{width:12px;height:12px;border-radius:3px}
+
+    /* hover */
+    .card:hover{transform:translateY(-6px);transition:all .18s ease}
+
+    /* footer small notes */
+    .notes{font-size:13px;color:var(--muted);margin-top:14px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Andalusia — Omnichannel Hierarchy Diagram (HTML)</h1>
+    <div class="subtitle">Interactive diagram showing layers: Data / Policy / Execution / Experience. Hover cards for quick scan.</div>
+
+    <div class="canvas">
+
+      <!-- Layer 1: Unified Patient Profile -->
+      <div class="layer" id="layer-profile">
+        <div class="title">Unified Patient Profile Layer</div>
+        <div class="cards">
+          <div class="card">
+            <h4>Dotcare (Master Patient Index)</h4>
+            <p>Source of truth — patient ID, bookings history, clinical profile.</p>
+          </div>
+          <div class="card">
+            <h4>CRM Dynamics Instances</h4>
+            <p>KSA DCC | KSA Calls | EGY DCC | EGY Calls — connected and deduped by phone → Dotcare ID.</p>
+          </div>
+          <div class="card small">
+            <h4>Deduplication Rule</h4>
+            <p>Primary matching on phone number; secondary on national ID / email.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG connectors between layers -->
+      <div class="svg-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
+          <!-- From CRMs to Dotcare (top-left) -->
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="#0f172a" />
+            </marker>
+          </defs>
+          <path d="M200 40 C 420 40, 540 40, 740 40" stroke="#0f172a" stroke-opacity="0.08" stroke-width="16" fill="none" stroke-linecap="round" />
+          <path d="M200 72 C 420 72, 540 72, 740 72" stroke="#0f172a" stroke-opacity="0.04" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr)"/>
+
+          <!-- Down to Communication Policy -->
+          <path d="M380 120 C 420 120, 520 120, 600 130" stroke="#0ea5a4" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+
+          <!-- To Execution layer -->
+          <path d="M200 140 C 420 160, 540 180, 820 200" stroke="#6366f1" stroke-width="2" fill="none" stroke-dasharray="8 6"/>
+
+          <!-- To Feedback -->
+          <path d="M740 200 C 860 210, 960 210, 1040 220" stroke="#0f172a" stroke-opacity="0.06" stroke-width="12" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Layer 2: Communication Policy -->
+      <div class="layer" id="layer-policy">
+        <div class="title">Communication Policy Layer</div>
+        <div class="cards">
+          <div class="card">
+            <h4>Departments & Roles</h4>
+            <p>Digital, Corporate Sales & Community, Medical Audit, Call Center — with defined objectives.</p>
+          </div>
+          <div class="card">
+            <h4>Segments & Journeys</h4>
+            <p>Segmentation module defines dynamic segments; each segment has a journey map & interval rules.</p>
+          </div>
+          <div class="card small">
+            <h4>Policies</h4>
+            <p>Opt-in / opt-out, frequency caps, message templates per channel & department.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Execution & Delivery -->
+      <div class="layer" id="layer-exec">
+        <div class="title">Execution & Delivery Layer (Power Apps + Channels)</div>
+        <div class="cards">
+          <div class="card">
+            <h4>Power Apps Modules</h4>
+            <p>Assets Inventory, Offers Module, Segmentation Module, Service & Product Hub.</p>
+          </div>
+          <div class="card">
+            <h4>Channels</h4>
+            <p>Mobile App, Website, DCC, Digital Platforms — all pull unified patient profile + assets.</p>
+          </div>
+          <div class="card small">
+            <h4>Integration</h4>
+            <p>APIs sync CRM ←→ Power Apps ←→ Channels; content surfaced in real-time for personalization.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 4: Patient Experience & Feedback -->
+      <div class="layer" id="layer-feedback">
+        <div class="title">Patient Experience & Feedback Layer</div>
+        <div class="cards">
+          <div class="card">
+            <h4>Unified Experience</h4>
+            <p>Consistent offers, schedules, provider info across touchpoints.</p>
+          </div>
+          <div class="card">
+            <h4>Analytics & Feedback</h4>
+            <p>Track responses, conversion, NPS; feed learnings back to segmentation & policy.</p>
+          </div>
+          <div class="card small">
+            <h4>Continuous Loop</h4>
+            <p>Automated updates to segments & offers based on behavior and outcomes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="item"><span class="dot" style="background:var(--accent)"></span>Data connections / Master ID</div>
+        <div class="item"><span class="dot" style="background:var(--accent-2)"></span>Execution & content flow</div>
+        <div class="item"><span class="dot" style="background:#0f172a"></span>Feedback & analytics</div>
+      </div>
+
+      <div class="notes">Note: This static HTML is designed for quick stakeholder review. You can export to PNG or integrate in a slide. If you want a downloadable SVG/Visio output I can create that next.</div>
+
+    </div>
+  </div>
+</body>
+</html>
